@@ -1,0 +1,11 @@
+-- database: ../laravel_bkd/database/database.sqlite
+
+
+SELECT u.name, u.role,
+SUM(CASE WHEN a.status = 'H' THEN 1 ELSE 0 END) AS total_hadir,
+SUM(CASE WHEN a.status = 'I' THEN 1 ELSE 0 END) AS total_izin,
+SUM(CASE WHEN a.status = 'TK' THEN 1 ELSE 0 END) AS total_tanpa_keterangan
+FROM users u
+LEFT JOIN absensis a ON a.user_id = u.id
+GROUP BY u.id, u.name, u.role
+ORDER BY u.name ASC;

@@ -1,0 +1,14 @@
+-- database: ../laravel_bkd/database/database.sqlite
+
+SELECT * FROM users WHERE ROLE = 'operator';
+
+SELECT u.id, u.name, COUNT(a.id) AS total_hadir
+FROM users u
+JOIN absensis a ON a.user_id = u.id
+WHERE a.status = 'H'
+GROUP BY u.id, u.name;
+
+SELECT u.*
+FROM users u
+LEFT JOIN absensis a ON a.user_id = u.id AND a.status = 'H'
+WHERE a.id IS NULL;
